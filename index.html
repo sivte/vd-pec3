@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Son los clientes portugueses más volátiles? · Cancelaciones hoteleras</title>
+<meta name="claude:search" content="Historia interactiva con gráficos de barras sobre cancelaciones en dos hoteles de Portugal. Se desplaza por seis escenas y muestra que la diferencia entre clientes portugueses y extranjeros se concentra en grupos y agencias tradicionales. Estilo minimalista en negro, blanco y taupe cálido, tipografía fina en mayúsculas; trabajo de visualización de datos.">
+<meta name="description" content="Una lectura crítica de las cancelaciones en dos hoteles de Portugal: la diferencia entre portugueses y extranjeros se concentra en grupos y agencias tradicionales.">
+<style>
+  :root {
+    color-scheme: light;
+    --surface: #ffffff; --page: #ffffff;
+    --ink: #000000; --ink-2: #6f6f6f; --grid: #ececec; --card: #ffffff; --line: #dcdcdc;
+    --pt: #000000; --int: #a89880; --neutral: #a8a8a8; --neutral-hi: #000000;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --surface: #000000; --page: #000000;
+      --ink: #ffffff; --ink-2: #9a9a9a; --grid: #262626; --card: #000000; --line: #333333;
+      --pt: #ffffff; --int: #a89880; --neutral: #6a6a6a; --neutral-hi: #ffffff;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+    font: 15px/1.7 "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif; font-weight: 300; letter-spacing: .01em; }
+  header { max-width: 1180px; margin: 0 auto; padding: 72px 32px 32px; }
+  header .kicker { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 28px; font-weight: 400; }
+  header h1 { font-size: clamp(30px, 5.4vw, 64px); line-height: 1.04; margin: 0 0 22px; font-weight: 300; letter-spacing: .01em; text-transform: uppercase; max-width: 16ch; }
+  header p.sub { font-size: 15px; color: var(--ink-2); max-width: 46ch; margin: 0; }
+  .layout { max-width: 1180px; margin: 0 auto; padding: 0 32px 24px; display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; }
+  .steps { padding-bottom: 0; }
+  .step { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; padding: 24px 0; opacity: .22; transition: opacity .4s; }
+  .step.active { opacity: 1; }
+  .step:last-child { min-height: 0; justify-content: flex-start; padding: 6px 0 0; }
+  .step:first-child { min-height: 0; justify-content: flex-start; padding-top: 6px; margin-bottom: 22vh; }
+  .step .num { font-size: 11px; font-weight: 400; color: var(--ink-2); letter-spacing: .22em; text-transform: uppercase; margin: 0 0 18px; }
+  .step h2 { font-size: 24px; line-height: 1.25; margin: 0 0 18px; font-weight: 300; text-transform: uppercase; letter-spacing: .04em; }
+  .step p { margin: 0 0 14px; max-width: 44ch; }
+  .step .key { font-weight: 500; }
+  .step ul { margin: 0 0 14px; padding-left: 18px; max-width: 44ch; }
+  .step li { margin-bottom: 8px; }
+  .stage { position: sticky; top: 5vh; align-self: start; }
+  .panel { background: var(--card); border-top: 1px solid var(--ink); padding: 18px 0 8px; min-height: 470px; }
+  .panel h3 { font-size: 12px; margin: 0 0 4px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+  .panel .chart-sub { color: var(--ink-2); font-size: 12px; margin: 0 0 10px; letter-spacing: .04em; }
+  .legend { display: flex; gap: 22px; font-size: 11px; margin: 8px 0 2px; color: var(--ink); letter-spacing: .14em; text-transform: uppercase; font-weight: 400; }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; vertical-align: -1px; background: var(--c); }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  svg text { fill: var(--ink); font-family: inherit; letter-spacing: .04em; }
+  svg .muted { fill: var(--ink-2); }
+  .bar { transform-box: fill-box; transform-origin: 50% 100%; animation: grow .6s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @media (prefers-reduced-motion: reduce) { .bar { animation: none; } .step { transition: none; } html { scroll-behavior: auto; } }
+  .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 32px; margin-top: 24px; }
+  .tile { border-top: 1px solid var(--line); padding: 20px 0 26px; }
+  .tile b { display: block; font-size: 44px; line-height: 1.05; font-weight: 300; letter-spacing: .01em; }
+  .tile span { color: var(--ink-2); font-size: 12px; letter-spacing: .06em; }
+  .tableview { margin-top: 12px; font-size: 12px; }
+  .tableview summary { cursor: pointer; color: var(--ink-2); letter-spacing: .14em; text-transform: uppercase; font-size: 11px; }
+  .tableview table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+  .tableview th, .tableview td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; font-weight: 300; }
+  .tableview th { font-weight: 500; }
+  #tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--surface); font-size: 12px; padding: 8px 10px; opacity: 0; transition: opacity .1s; z-index: 10; max-width: 240px; letter-spacing: .03em; }
+  footer { max-width: 1180px; margin: 0 auto; padding: 28px 32px 72px; color: var(--ink-2); font-size: 12px; border-top: 1px solid var(--line); letter-spacing: .03em; }
+  footer p { max-width: none; margin: 0 0 8px; }
+  a { color: var(--ink); }
+  @media (max-width: 860px) {
+    header { padding: 48px 20px 16px; }
+    .layout { grid-template-columns: 1fr; gap: 0; padding: 0 20px 40px; }
+    .stage { position: sticky; top: 0; z-index: 5; order: -1; background: var(--page); padding: 8px 0; }
+    .panel { min-height: 0; padding: 12px 0 6px; }
+    .step { min-height: 70vh; opacity: 1; }
+    .step:first-child { min-height: 0; margin-bottom: 8vh; }
+    .step:last-child { min-height: 0; padding-bottom: 12px; }
+    .step > * { background: var(--page); }
+    .tiles b { font-size: 30px; }
+    .tableview { display: none; }
+    footer { padding: 24px 20px 56px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <p class="kicker">Visualización de datos · PEC 3 · Storytelling</p>
+  <h1>¿Son los clientes portugueses más volátiles?</h1>
+  <p class="sub">Una lectura crítica de las cancelaciones en dos hoteles de Portugal.</p>
+</header>
+
+<main class="layout">
+  <div class="steps" id="steps">
+    <section class="step" data-step="0">
+      <p class="num">1 · Contexto</p>
+      <h2>Una de cada tres reservas se cancela</h2>
+      <p>El conjunto de datos reúne las reservas de dos hoteles de Portugal, uno de ciudad (Lisboa) y un resort (Algarve), entre 2015 y 2017.</p>
+      <p>Para un hotel, cada cancelación es una habitación que hay que volver a vender. Entender <span class="key">quién cancela</span> y <span class="key">por qué</span> permite decidir mejor.</p>
+    </section>
+    <section class="step" data-step="1">
+      <p class="num">2 · La pista</p>
+      <h2>Los portugueses cancelan más del doble</h2>
+      <p>Los clientes con país Portugal cancelan el <span class="key" data-fill="pt_rate"></span> de sus reservas. Los extranjeros, el <span class="key" data-fill="int_rate"></span>.</p>
+      <p>A primera vista, parecen clientes poco fiables. Pero conviene mirar qué hay detrás de esa cifra.</p>
+    </section>
+    <section class="step" data-step="2">
+      <p class="num">3 · Primera duda</p>
+      <h2>Un tipo de reserva se cancela casi siempre</h2>
+      <p>Las reservas etiquetadas «Non Refund» se cancelan el <span class="key" data-fill="nr_rate"></span> de las veces, y el <span class="key" data-fill="nr_pt"></span> son portuguesas.</p>
+      <p>Según el artículo del dataset, esa etiqueta se calcula a partir de los pagos registrados antes de la llegada o la cancelación. No es una política del hotel.</p>
+      <p>Sin ellas, la diferencia baja (<span data-fill="nd_pt"></span> frente a <span data-fill="nd_int"></span>), pero sigue ahí.</p>
+    </section>
+    <section class="step" data-step="3">
+      <p class="num">4 · El giro</p>
+      <h2>La brecha vive en grupos y agencias</h2>
+      <p>En reservas de <span class="key">grupos</span> sin depósito, los portugueses cancelan el <span data-fill="g_pt"></span> y los extranjeros el <span data-fill="g_int"></span>. En <span class="key">agencias tradicionales</span>, el <span data-fill="o_pt"></span> frente al <span data-fill="o_int"></span>.</p>
+      <p>Estos dos canales suponen el <span class="key" data-fill="mix_pt"></span> de las reservas portuguesas, pero solo el <span data-fill="mix_int"></span> de las extranjeras.</p>
+    </section>
+    <section class="step" data-step="4">
+      <p class="num">5 · Contraste</p>
+      <h2>En reserva individual la diferencia es mucho menor</h2>
+      <p>Por agencias online, en directo o por empresa, los portugueses siguen cancelando más, pero la diferencia es de unos 10 a 15 puntos, no de 45 a 56.</p>
+      <p>No es una cuestión de nacionalidad: es un comportamiento muy concreto de ciertos canales.</p>
+    </section>
+    <section class="step" data-step="5">
+      <p class="num">6 · Conclusión y límites</p>
+      <h2>Mirar el canal antes de culpar al cliente</h2>
+      <ul>
+        <li>El exceso de cancelaciones portuguesas se concentra en grupos y agencias tradicionales.</li>
+        <li>No sabemos por qué: pueden ser bloqueos de agencias liberados, reservas duplicadas o un efecto de cómo se registran los datos.</li>
+        <li>El artículo del dataset avisa de que el país a veces solo se conoce en el check-in, y que solo hay dos hoteles y tres años.</li>
+      </ul>
+      <p>Es una asociación, no una prueba de causa.</p>
+    </section>
+  </div>
+
+  <div class="stage" aria-live="polite">
+    <div class="panel" id="panel"></div>
+  </div>
+</main>
+
+<footer>
+  <p><b>Datos:</b> Antonio et al. (2019), <i>Hotel booking demand datasets</i>, Data in Brief 22, 41–49. 119.390 reservas originales; tras la limpieza del cuaderno de la asignatura (outliers, estancias vacías, ADR no válido) y sin país desconocido, 116.928.</p>
+  <p><b>Cómo leer los gráficos:</b> «tasa de cancelación» es el porcentaje de reservas canceladas. Los segmentos se muestran solo para reservas sin depósito, para que la etiqueta «Non Refund» no condicione la comparación.</p>
+  <p>Trabajo de la PEC 3 de Visualización de datos (UOC). Construido con HTML, SVG y JavaScript, sin librerías externas.</p>
+</footer>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const D = {
+ "n": 116928,
+ "rate": 0.3758894362342638,
+ "hotels": {
+  "City Hotel": 78073,
+  "Resort Hotel": 38855
+ },
+ "origin": {
+  "INT": {
+   "rate": 0.23778324559395742,
+   "n": 69904
+  },
+  "PT": {
+   "rate": 0.5811925825110582,
+   "n": 47024
+  }
+ },
+ "deposit": {
+  "No Deposit": {
+   "n": 102194,
+   "share_pt": 0.3209679628941034,
+   "rate": 0.28805017907117836,
+   "INT": {
+    "rate": 0.23444727854394534,
+    "n": 69393
+   },
+   "PT": {
+    "rate": 0.40145117526904667,
+    "n": 32801
+   }
+  },
+  "Non Refund": {
+   "n": 14572,
+   "share_pt": 0.9727559703541038,
+   "rate": 0.9936178973373593,
+   "INT": {
+    "rate": 0.8564231738035264,
+    "n": 397
+   },
+   "PT": {
+    "rate": 0.9974603174603175,
+    "n": 14175
+   }
+  }
+ },
+ "segments": {
+  "Groups": {
+   "INT": {
+    "rate": 0.017967434025828188,
+    "n": 5343
+   },
+   "PT": {
+    "rate": 0.5814995925020375,
+    "n": 4908
+   }
+  },
+  "Offline TA/TO": {
+   "INT": {
+    "rate": 0.012084092037742095,
+    "n": 12082
+   },
+   "PT": {
+    "rate": 0.4596236479478441,
+    "n": 6749
+   }
+  },
+  "Online TA": {
+   "INT": {
+    "rate": 0.3451483270871901,
+    "n": 44294
+   },
+   "PT": {
+    "rate": 0.4602043444663862,
+    "n": 11647
+   }
+  },
+  "Direct": {
+   "INT": {
+    "rate": 0.10864914425427873,
+    "n": 6544
+   },
+   "PT": {
+    "rate": 0.20596061734965407,
+    "n": 5637
+   }
+  },
+  "Corporate": {
+   "INT": {
+    "rate": 0.018274111675126905,
+    "n": 985
+   },
+   "PT": {
+    "rate": 0.17336209220814236,
+    "n": 3709
+   }
+  }
+ },
+ "mix_go": {
+  "PT": 0.5416170466144947,
+  "INT": 0.25620851453421833
+ },
+ "nonref_seg": {
+  "Groups": 9172,
+  "Offline TA/TO": 4991,
+  "Corporate": 334,
+  "Online TA": 56,
+  "Direct": 19
+ },
+ "counterfactual": 0.14870538721623228
+};
+
+const pct = v => { const p = v * 100; return (p < 10 || p > 99 ? p.toFixed(1) : Math.round(p).toString()).replace('.', ',') + ' %'; };
+const num = n => n.toLocaleString('es-ES');
+const SEG_ES = { 'Groups': 'Grupos', 'Offline TA/TO': 'Agencias tradicionales', 'Online TA': 'Agencias online', 'Direct': 'Directo', 'Corporate': 'Empresas' };
+
+// ---------- textos con cifras tomadas de los datos ----------
+const F = {
+  pt_rate: pct(D.origin.PT.rate), int_rate: pct(D.origin.INT.rate),
+  nr_rate: pct(D.deposit['Non Refund'].rate), nr_pt: pct(D.deposit['Non Refund'].share_pt),
+  nd_pt: pct(D.deposit['No Deposit'].PT.rate), nd_int: pct(D.deposit['No Deposit'].INT.rate),
+  g_pt: pct(D.segments['Groups'].PT.rate), g_int: pct(D.segments['Groups'].INT.rate),
+  o_pt: pct(D.segments['Offline TA/TO'].PT.rate), o_int: pct(D.segments['Offline TA/TO'].INT.rate),
+  mix_pt: pct(D.mix_go.PT), mix_int: pct(D.mix_go.INT)
+};
+document.querySelectorAll('[data-fill]').forEach(el => { el.textContent = F[el.dataset.fill]; });
+
+// ---------- gráfico de barras agrupadas (SVG) ----------
+const W = 640, H = 420, M = { l: 44, r: 12, t: 20, b: 76 };
+const tip = document.getElementById('tip');
+function showTip(e, html) { tip.innerHTML = html; tip.style.opacity = 1; moveTip(e); }
+function moveTip(e) { tip.style.left = Math.min(e.clientX + 14, window.innerWidth - 250) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; }
+function hideTip() { tip.style.opacity = 0; }
+
+function svgEl(name, attrs, text) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', name);
+  for (const k in attrs) el.setAttribute(k, attrs[k]);
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+function barChart(cfg) {
+  // cfg: { title, sub, cats:[{label, vals:[{v,n,series}], dim}], series:[{key,name,color}], ymax, single }
+  const f = cfg.fmt || pct, iw = W - M.l - M.r, ih = H - M.t - M.b;
+  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': cfg.title + '. ' + cfg.sub });
+  [0, .25, .5, .75, 1].forEach(t => {
+    const val = t * cfg.ymax, y = M.t + ih - (val / cfg.ymax) * ih;
+    svg.appendChild(svgEl('line', { x1: M.l, x2: W - M.r, y1: y, y2: y, stroke: 'var(--grid)', 'stroke-width': 1 }));
+    svg.appendChild(svgEl('text', { x: M.l - 8, y: y + 4, 'text-anchor': 'end', 'font-size': 12, class: 'muted' }, Math.round(val * 100) + (cfg.axis || ' %')));
+  });
+  const nc = cfg.cats.length, ns = cfg.series.length, slot = iw / nc;
+  const bw = Math.min(54, (slot * 0.74) / ns), gap = 2;
+  cfg.cats.forEach((c, i) => {
+    const cx = M.l + slot * i + slot / 2;
+    const total = bw * ns + gap * (ns - 1);
+    c.vals.forEach((d, j) => {
+      const h = (d.v / cfg.ymax) * ih, x = cx - total / 2 + j * (bw + gap), y = M.t + ih - h;
+      const g = svgEl('g', { opacity: c.dim ? 0.22 : 1 });
+      const r = svgEl('rect', { x, y, width: bw, height: Math.max(h, 1), rx: 0, fill: cfg.series[j].color, class: 'bar', style: `animation-delay:${(i * ns + j) * 60}ms` });
+      r.addEventListener('mousemove', e => showTip(e, `<b>${c.label}</b><br>${cfg.series[j].name}: ${f(d.v)}${d.n ? '<br>n = ' + num(d.n) : ''}`));
+      r.addEventListener('mouseleave', hideTip);
+      g.appendChild(r);
+      g.appendChild(svgEl('text', { x: x + bw / 2, y: y - 6, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 500 }, f(d.v)));
+      svg.appendChild(g);
+    });
+    const lab = svgEl('text', { x: cx, y: M.t + ih + 22, 'text-anchor': 'middle', 'font-size': 14, opacity: c.dim ? 0.4 : 1 });
+    c.label.split('\n').forEach((line, k) => lab.appendChild(svgEl('tspan', { x: cx, dy: k ? 16 : 0 }, line)));
+    svg.appendChild(lab);
+    if (c.note) svg.appendChild(svgEl('text', { x: cx, y: M.t + ih + 58, 'text-anchor': 'middle', 'font-size': 12, class: 'muted', opacity: c.dim ? 0.4 : 1 }, c.note));
+  });
+  svg.appendChild(svgEl('line', { x1: M.l, x2: W - M.r, y1: M.t + ih, y2: M.t + ih, stroke: 'var(--ink-2)', 'stroke-width': 1 }));
+  return svg;
+}
+
+function tableFor(cfg) {
+  const f = cfg.fmt || pct;
+  const rows = cfg.cats.map(c => `<tr><td>${c.label.replace('\n', ' ')}</td>` + c.vals.map(d => `<td>${f(d.v)}${d.n ? ' (n = ' + num(d.n) + ')' : ''}</td>`).join('') + '</tr>').join('');
+  return `<details class="tableview"><summary>Ver como tabla</summary><table><thead><tr><th></th>${cfg.series.map(s => `<th>${s.name}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></details>`;
+}
+
+const SER = [{ key: 'PT', name: 'Portugal', color: 'var(--pt)' }, { key: 'INT', name: 'Extranjeros', color: 'var(--int)' }];
+const legend = () => `<div class="legend">${SER.map(s => `<span style="--c:${s.color}">${s.name}</span>`).join('')}</div>`;
+
+function mount(cfg, withLegend) {
+  const p = document.getElementById('panel');
+  p.innerHTML = `<h3>${cfg.title}</h3><p class="chart-sub">${cfg.sub}</p>${withLegend ? legend() : ''}`;
+  p.appendChild(barChart(cfg));
+  p.insertAdjacentHTML('beforeend', tableFor(cfg));
+}
+
+const segCfg = dim => ({
+  title: 'Tasa de cancelación por tipo de reserva y origen',
+  sub: 'Solo reservas sin depósito',
+  series: SER, ymax: 0.8,
+  cats: ['Groups', 'Offline TA/TO', 'Online TA', 'Direct', 'Corporate'].map((s, i) => ({
+    label: SEG_ES[s].replace(' tradicionales', '\ntradicionales').replace('Agencias online', 'Agencias\nonline'),
+    dim: dim(i),
+    note: 'n = ' + num(D.segments[s].PT.n) + ' · ' + num(D.segments[s].INT.n),
+    vals: [{ v: D.segments[s].PT.rate, n: D.segments[s].PT.n }, { v: D.segments[s].INT.rate, n: D.segments[s].INT.n }]
+  }))
+});
+
+const scenes = [
+  () => {
+    const p = document.getElementById('panel');
+    p.innerHTML = `<h3>El conjunto de datos</h3><p class="chart-sub">Reservas tras la limpieza</p>
+      <div class="tiles">
+        <div class="tile"><b>${num(D.n)}</b><span>reservas analizadas</span></div>
+        <div class="tile"><b>2</b><span>hoteles: ciudad (${num(D.hotels['City Hotel'])}) y resort (${num(D.hotels['Resort Hotel'])})</span></div>
+        <div class="tile"><b>${pct(D.rate)}</b><span>de las reservas se cancelan</span></div>
+        <div class="tile"><b>2015–17</b><span>periodo de las llegadas</span></div>
+      </div>`;
+  },
+  () => mount({
+    title: 'Tasa de cancelación según el origen del cliente', sub: 'Todas las reservas', series: SER, ymax: 0.8,
+    cats: [{ label: 'Todas las reservas', note: 'n = ' + num(D.origin.PT.n) + ' · ' + num(D.origin.INT.n),
+      vals: [{ v: D.origin.PT.rate, n: D.origin.PT.n }, { v: D.origin.INT.rate, n: D.origin.INT.n }] }]
+  }, true),
+  () => mount({
+    title: 'Tasa de cancelación por tipo de depósito y origen', sub: 'Todas las reservas con país conocido', series: SER, ymax: 1,
+    cats: ['No Deposit', 'Non Refund'].map(k => ({
+      label: k === 'No Deposit' ? 'Sin depósito' : 'Non Refund',
+      note: 'n = ' + num(D.deposit[k].PT.n) + ' · ' + num(D.deposit[k].INT.n),
+      vals: [{ v: D.deposit[k].PT.rate, n: D.deposit[k].PT.n }, { v: D.deposit[k].INT.rate, n: D.deposit[k].INT.n }]
+    }))
+  }, true),
+  () => mount(segCfg(i => i > 1), true),
+  () => mount(segCfg(i => i <= 1), true),
+  () => {
+    const order = ['Groups', 'Offline TA/TO', 'Corporate', 'Online TA', 'Direct'];
+    const cfg = {
+      title: 'Diferencia de cancelación entre portugueses y extranjeros', sub: 'Puntos porcentuales, reservas sin depósito',
+      series: [{ key: 'gap', name: 'Diferencia', color: 'var(--neutral)' }], ymax: 0.6, axis: ' pts', fmt: v => Math.round(v * 100) + ' pts',
+      cats: order.map((s, i) => ({
+        label: SEG_ES[s].replace(' tradicionales', '\ntradicionales').replace('Agencias online', 'Agencias\nonline'),
+        vals: [{ v: D.segments[s].PT.rate - D.segments[s].INT.rate }]
+      }))
+    };
+    mount(cfg, false);
+    document.querySelectorAll('#panel .bar').forEach((b, i) => { b.setAttribute('fill', i < 2 ? 'var(--neutral-hi)' : 'var(--neutral)'); });
+  }
+];
+
+// ---------- scrollytelling ----------
+let current = -1;
+function activate(i) {
+  if (i === current) return; current = i;
+  document.querySelectorAll('.step').forEach((s, k) => s.classList.toggle('active', k === i));
+  hideTip(); scenes[i]();
+}
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) activate(+e.target.dataset.step); });
+}, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+document.querySelectorAll('.step').forEach(s => io.observe(s));
+// al llegar al final de la página, queda activa la última escena
+addEventListener('scroll', () => {
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) activate(scenes.length - 1);
+}, { passive: true });
+// la última escena arranca a la altura del gráfico fijo cuando el scroll llega al final
+function alignLast() {
+  const last = document.querySelector('.step:last-child');
+  if (innerWidth <= 860) { last.style.minHeight = ''; return; }
+  last.style.minHeight = Math.max(document.querySelector('.stage').offsetHeight, innerHeight * 0.95 - document.querySelector('footer').offsetHeight - 24) + 'px';
+}
+alignLast(); addEventListener('resize', alignLast); addEventListener('load', alignLast);
+if (window.ResizeObserver) new ResizeObserver(alignLast).observe(document.querySelector('.stage'));
+activate(0);
+</script>
+</body>
+</html>
