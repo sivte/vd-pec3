@@ -427,7 +427,7 @@ tabla_insights <- tribble(
   "Tasa de cancelacion del 9,7% (0-7 dias) al 68% (>365 dias), creciente en todos los tramos (grafico 7.2)",
   "Puede mezclarse con grupos y depositos no reembolsables; hay que comprobar que se mantiene por hotel y tipo de deposito",
   "Candidato fuerte, claro y accionable; falta validar por segmentos",
-  "2. Los portugueses cancelan mucho mas que los extranjeros (58% frente a 24%), pero el exceso se concentra en grupos y agencias tradicionales",
+  "2. Los portugueses cancelan mucho mas que los extranjeros (58% frente a 24%), pero la diferencia se concentra en grupos y agencias tradicionales",
   "Barras 100% por origen (seccion 4) y desglose por deposito (7.3): Non Refund = 99,4% de cancelacion y 97% portugueses. Solo con No Deposit: grupos 58% frente a 1,8% y Offline TA/TO 46% frente a 1,2%; en reserva individual la brecha baja a 10-15 puntos (Online TA 46% frente a 34%, Direct 21% frente a 11%)",
   "Es una asociacion, no una causa. Non Refund es una variable derivada de los pagos (paper) y el pais a veces solo se conoce en el check-in; pueden ser bloqueos de agencias liberados, reservas duplicadas o registro de datos; solo hay dos hoteles",
   "Seleccionado: da un giro narrativo (la nacionalidad no explica el exceso, el canal si) y se sustenta con varios segmentos; el insight 1 queda como alternativa y el 3 como plan B visual",
@@ -442,6 +442,6 @@ View(tabla_insights)
 # ------------------------------------------------------------------------------
 # 7.6. Revision de expectativas
 # ------------------------------------------------------------------------------
-# P1: confirmada. P2: contradicha y matizada: el exceso portugues se concentra en grupos y agencias tradicionales.
+# P1: confirmada. P2: contradicha y matizada: la diferencia entre portugueses y extranjeros se concentra en grupos y agencias tradicionales.
 # P3: confirmada y matizada (pico de la ciudad en primavera; caida brusca del
 # resort en septiembre).
